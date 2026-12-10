@@ -1,10 +1,11 @@
 <!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>筆の共感覚ゲーム｜感情ジャッジ</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f3eee2;color:#192e32;font:17px/1.6 system-ui,sans-serif}main{max-width:980px;margin:auto;padding:18px}header,.row{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}header{border-bottom:2px solid;padding:8px 0;font-weight:800}h1,h2,h3,p{margin:.45em 0}h1{font:900 clamp(34px,6vw,62px)/1.2 serif;letter-spacing:.04em}section{background:#fffcf5;padding:clamp(15px,3vw,30px);border:1px solid #c8bfae;border-radius:14px;margin:12px 0}button,select,input{font:inherit;padding:10px 14px;border:1px solid #698080;border-radius:8px;margin:3px}button{cursor:pointer;background:#185558;color:white;font-weight:700}button:disabled{opacity:.57;cursor:default}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #c87c14}input{width:6em}small,.muted{color:#465d60}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.paper{background:white;border:1px solid #cfc5b3;border-radius:8px;text-align:center}.paper svg{height:clamp(130px,22vh,210px);width:100%;display:block}.paper b{color:#75422f}.tag{font-weight:800;color:#963422}.score{padding:7px 0;border-bottom:1px solid #d8d1c5;display:grid;grid-template-columns:4em 1fr auto;align-items:center;gap:8px}.track{height:10px;background:#dfded4;border-radius:5px;overflow:hidden}.track i{height:100%;display:block;background:#23726c}.winner{background:#f7e8bb;padding:12px;font-weight:bold}.opt{margin:0;text-align:left;min-height:48px}.opt.chosen{background:#823924;opacity:1}.controls{margin-top:12px}#status:empty{display:none}[hidden]{display:none!important}@media(max-width:520px){main{padding:10px}.grid{gap:5px}.opt{font-size:16px;padding:8px}}
-#art{grid-template-columns:repeat(3,minmax(0,1fr))}.work{display:flex;align-items:center;flex-direction:column;justify-content:flex-start;min-width:0;width:100%;margin:0;padding:8px 3px;background:#fffefa;color:#243630;border:2px solid #c5bba6}.work:disabled{opacity:1}.work.picked{border-color:#086c64;background:#edf6ef}.work strong{color:#12645c}.work svg{height:auto;max-height:245px;aspect-ratio:1}.work:enabled:hover{border-color:#23726c}#out{font-weight:700}.score .track i{transition:width .35s}</style><main><header><span>書写 ／ 感情ジャッジ</span><span id="badge"></span></header><h1>筆の共感覚ゲーム</h1><p id="status" role="status"></p>
-<section id="home"><h2>班対抗・全10問</h2><p>３つの字を見て、お題の気持ちを感じた作品をタップ。自分を入れて５人が同じ作品を選んだら、その５人はそれぞれ５点！</p><p>班の得点は、各問の班員の平均点を合計します（未回答は０点、各問で小数第１位まで）。</p><label>ルームキー <input id="key" inputmode="numeric" maxlength="3" placeholder="数字３桁"></label><hr><label>自分の班 <select id="team"></select></label><button id="join">生徒として参加</button><p><button id="host">先生用ルームを作る</button><button id="demo">１台で模擬戦</button></p><small>オンラインは先生・生徒とも同じHTMLを開きます。３桁のキーと参加許可で接続します（PeerJS使用）。</small></section>
+#art{grid-template-columns:repeat(3,minmax(0,1fr))}.work{display:flex;align-items:center;flex-direction:column;justify-content:flex-start;min-width:0;width:100%;margin:0;padding:8px 3px;background:#fffefa;color:#243630;border:2px solid #c5bba6}.work:disabled{opacity:1}.work.picked{border-color:#086c64;background:#edf6ef}.work strong{color:#12645c}.work svg{height:auto;max-height:245px;aspect-ratio:1}.work:enabled:hover{border-color:#23726c}#out{font-weight:700}.score .track i{transition:width .35s}#observation{margin:14px 0;padding:12px 16px;background:#f2f3e9;border-left:4px solid #326557}#observation p{margin:0 0 6px}#observation button{background:white;color:#194e49}#observation button[aria-pressed=true]{background:#194e49;color:white}.work .votes{width:84%;height:7px;border-radius:8px;background:#e5e0d5;margin:4px 0}.votes i{display:block;height:100%;background:#296d62;border-radius:8px}.picked b::after{content:" ✓"}.work:focus-visible{outline-offset:-4px}
+#scene{border-left:4px solid #966742;padding:.3em .8em;font-size:clamp(18px,2.4vw,25px);line-height:1.55;background:#f5efdf}textarea{display:block;width:100%;font:inherit;padding:.6em;border:1px solid #647972;border-radius:8px}#observation blockquote{margin:.4em 0;padding:.3em .7em;background:white;border-left:3px solid #42786a;overflow-wrap:anywhere;white-space:pre-wrap}</style><main><header><span>書写 ／ 感情ジャッジ</span><span id="badge"></span></header><h1>筆の共感覚ゲーム</h1><p id="status" role="status"></p>
+<section id="home"><h2>班対抗・毎回ランダム10問</h2><p>３つの字を見て、お題の気持ちを感じた作品をタップ。同じ作品に５票集まれば、選んだ端末にそれぞれ５点！　１班１台なら、班で相談して１票を送ろう。</p><p>班の得点は、各問でその班が使う端末の平均点を合計します（未回答は０点、各問で小数第１位まで）。</p><label>ルームキー <input id="key" inputmode="numeric" maxlength="3" placeholder="数字３桁"></label><hr><label>自分の班 <select id="team"></select></label><button id="join">生徒として参加</button><p></p><p><button id="host">先生用ルームを作る</button><button id="demo">１台で模擬戦</button></p><small>オンラインは先生・生徒とも同じHTMLを開きます。３桁のキーと参加許可で接続します（PeerJS使用）。</small></section>
 <section id="lobby" hidden><h2>参加受付</h2><div id="pending"></div><p id="roster"></p><button id="start">対戦スタート</button></section>
-<section id="play" hidden><div class="tag" id="round"></div><h2 id="prompt"></h2><div id="art" class="grid"></div><p id="hint"></p><div id="out"></div><div id="actions" class="controls"></div></section>
+<section id="play" hidden><div class="tag" id="round"></div><p id="scene" hidden></p><h2 id="prompt"></h2><div id="art" class="grid"></div><p id="hint"></p><div id="out"></div><div id="observation" hidden></div><div id="reasonForm" hidden><label for="note"><b>その作品を選んだ理由（任意・80字まで）</b></label><textarea id="note" maxlength="80" rows="2" placeholder="どの線が、どんなふうに見えた？"></textarea><button id="saveNote">理由を送る</button><span id="noteStatus" role="status"></span><p><small>締め切り後、選んだ作品・班番号と一緒に全員の画面に表示されます。</small></p></div><div id="actions" class="controls"></div></section>
 <section id="board" hidden><h2 id="boardtitle"></h2><div id="ranking"></div></section><button id="leave" hidden>タイトルへ戻る</button></main>
 <script src="https://unpkg.com/peerjs@1.5.5/dist/peerjs.min.js"></script><script>
 // Each point records the pen position and local brush width. Fine returning lines connect strokes.
@@ -32,9 +33,11 @@ const moods={
 };
 function brush(glyph,style,variant){
  const [sx,sy,lean,tilt,press,dy,bend]=moods[style];
- function point([x,y,w]){
+ function point([x,y,w],index,stroke){
+  const progress=index/(stroke.length-1);
+  const emphasis=style==='stone'?1.25-.32*progress:style==='leap'?.78+.55*Math.sin(progress*Math.PI):style==='needle'?1.3-.65*progress:1;
   const ripple=Math.sin((y-35)/90*Math.PI+variant*.32);
-  return [100+(x-100)*sx+(100-y)*lean+bend*ripple,100+(y-100)*sy+(x-100)*tilt+dy+variant*Math.sin(x/48),w*press];
+  return [100+(x-100)*sx+(100-y)*lean+bend*ripple,100+(y-100)*sy+(x-100)*tilt+dy+variant*Math.sin(x/48),w*press*emphasis];
  }
  function outline(stroke){
   const pts=stroke.map(point), samples=[];
@@ -50,25 +53,148 @@ function brush(glyph,style,variant){
  }
  return '<svg viewBox="0 0 200 200" aria-hidden="true" fill="#202627">'+forms[glyph].map(outline).join('')+'</svg>';
 }
-const Q=[
- ['心','悲しみ','mist stone leap'],['大','喜び','needle leap pool'],['山','怒り','breeze mist stone'],
- ['川','やさしさ','pool flame needle'],['心','不安','circle needle breeze'],['山','安心','flame leap pool'],
- ['大','驚き','mist flame circle'],['川','さびしさ','stone pool mist'],['心','わくわくする気持ち','leap needle stone'],
- ['大','自信','breeze stone mist']
-].map(([glyph,mood,styles])=>({glyph,mood,styles:styles.split(' ')}));
+const singles=[
+ ['心','友達が引っ越した翌朝。いつもの待ち合わせ場所で、足が止まった。','さびしさ','mist needle pool','空いている場所を一つ指さそう。その余白が狭くても、同じ気持ちに見える？'],
+ ['大','最後の音がそろった。指揮者と目が合って、思わず笑った。','喜び','leap circle breeze','右払いの先を見比べよう。喜びが外に広がる感じと、胸に残る感じはどこで変わる？'],
+ ['山','何度消しても解けなかった問題。もう一度、鉛筆を握り直した。','ねばり強さ','stone needle pool','真ん中の縦画を指でなぞろう。どこで力を入れると、あきらめない気持ちが出る？'],
+ ['川','雨宿りをしていると、友達が何も言わず傘を差し出した。','やさしさ','circle breeze pool','三本の線のうち、相手に寄り添うように見える線はある？'],
+ ['心','送ったメッセージに返事がない。画面を閉じて、また開いた。','落ち着かなさ','needle leap mist','目が落ち着く場所と、次へ動きたくなる場所を一つずつ探そう。'],
+ ['山','ざわざわしていた教室。聞き慣れた声がして、肩の力が抜けた。','ほっとした気持ち','pool circle breeze','字の下の方を手で隠してみよう。安心して見えたのは、どの部分のおかげ？'],
+ ['大','初めて一人で舞台に出る。深呼吸して、最初の一歩を踏み出した。','勇気','stone leap needle','同じ一歩でも、踏ん張ってから出る感じと、勢いで出る感じはどう書き分ける？'],
+ ['川','廊下の向こうで先輩が手を振った。小さく手を振り返した。','照れくささ','mist circle breeze','選んだ字の一画だけをもっと太くしたら、照れた感じは強まる？'],
+ ['心','大事にしまっていた手紙を開いた。知っている字が目に入った。','なつかしさ','pool mist circle','ゆっくり読みたい感じはどこから来る？　字の幅か、曲がり方か、指さして伝えよう。'],
+ ['大','ゴールの手前で仲間の声がした。もう少しだけ歩幅を広げた。','力がわく感じ','flame stone leap','左右の払いを比べよう。踏み込む力と、前へ伸びる力のどちらを感じた？']
+].map(([glyph,scene,mood,options,discussion])=>({glyph,scene,mood,styles:options.split(' '),discussion}));
+// Paired rounds keep the artwork and its position fixed while the situation changes.
+const pairs=[
+ ['心','stone needle flame',
+  '言い返したいのに、ぐっとこらえた。','怒り','こらえた力は、太い線にも、細く張った線にも見える。どこに力を感じた？',
+  '思わず机をたたいてしまった。','怒り','筆が紙に強く当たったように見えるのはどこ？'],
+ ['川','mist breeze pool',
+  '転校する友達に、笑って手を振った。','さびしさ','笑顔の奥のさびしさを、どの余白に感じた？',
+  '友達が帰ったあと、一人で川沿いを歩いた。','さびしさ','三本の線を人に見立てると、どんな距離に見える？'],
+ ['山','stone pool circle',
+  '緊張する友達に「ここにいるよ」と声をかけた。','やさしさ','支えてくれそうな太さと、包みこむ丸み。どちらにひかれた？',
+  '眠っている弟を起こさず、そっと布団をかけた。','やさしさ','筆が紙にそっと触れたように見える場所はある？'],
+ ['大','leap flame needle',
+  'リレーで抜かれた。もう一度追いつきたい。','くやしさ','前へ出る気持ちは、字の傾きと払いのどちらに表れている？',
+  'あと一点で負けた。しばらく動けなかった。','くやしさ','同じくやしさでも、足が止まった瞬間はどの線に見える？'],
+ ['心','circle mist leap',
+  '合格の知らせ。一人で何度も読み返した。','うれしさ','胸の内にしまった喜びを、どんな線で書きたい？',
+  '合格の知らせ。友達のところへ走っていった。','うれしさ','走り出す瞬間を、選んだ字の一画でなぞろう。'],
+ ['山','needle stone breeze',
+  '舞台のそでで、自分の名前が呼ばれるのを待つ。','緊張','体が固まる感じと、小さく縮む感じ。どちらを字に重ねた？',
+  '名前を呼ばれた。背筋を伸ばして舞台に立つ。','緊張','待っていたときと比べて、字のどこに目がいった？'],
+ ['川','pool breeze mist',
+  '探し回った鍵が、ポケットから出てきた。','安心','肩の力が抜けた瞬間を指で書くと、どんな動き？',
+  '道に迷ったとき、遠くに家の明かりが見えた。','安心','小さな明かりを見つけた気持ちは、どの線の間に置きたい？'],
+ ['大','stone leap circle',
+  '仲間と声を合わせて「やるぞ」と言った。','決意','勢いで踏み出す字と、踏ん張って見える字。どちらを選んだ？',
+  '皆が帰ったあと、一人で「明日もやろう」と決めた。','決意','声に出さない決意を、一画だけで表すならどの画？'],
+ ['川','needle leap mist',
+  '急に名前を呼ばれて、肩が跳ねた。','驚き','目が最初に動いたのは、どの線のどちら向き？',
+  '空を見上げたら流れ星。息をのんで見送った。','驚き','跳ねる驚きと、息をのむ驚きで、筆の速さは変わりそう？'],
+ ['心','breeze circle flame',
+  '明日は遠足。早く朝になってほしい。','期待','待ちきれない感じは、字の傾きと線の広がりのどちらに表れている？',
+  '植えた種の土がふくらんだ。毎朝そっとのぞき込む。','期待','静かに待つ気持ちを表すなら、筆をどこでゆるめたい？']
+];
+function shuffled(items){
+ const values=[...items];
+ for(let i=values.length-1;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1));
+  [values[i],values[j]]=[values[j],values[i]];
+ }
+ return values;
+}
+function buildRounds(){
+ const variant=()=>Math.floor(Math.random()*3);
+ const blocks=shuffled(singles).slice(0,4).map(q=>[
+  {...q,styles:shuffled(q.styles),variant:variant()}
+ ]);
+ for(const [glyph,options,scene1,mood1,discussion1,scene2,mood2,discussion2] of shuffled(pairs).slice(0,3)){
+  const art={glyph,styles:shuffled(options.split(' ')),variant:variant()};
+  blocks.push([{...art,scene:scene1,mood:mood1,discussion:discussion1},
+   {...art,scene:scene2,mood:mood2,discussion:discussion2,compare:true}]);
+ }
+ return shuffled(blocks).flat();
+}
+let rounds=[], previousCounts=[];
 const $=id=>document.getElementById(id);
 const visible=(id,b)=>$(id).hidden=!b;
 const message=t=>$('status').textContent=t;
 let role='',phase='lobby',idx=-1,peer,link,timer,me='',team=1,snapshot,seq=0,failed=false;
-const players=new Map(),connections=new Set(),approved=new Map(),votes=new Map(),scores={},prefix='shosha-kyokan-v3-';
+const players=new Map(),connections=new Set(),approved=new Map(),votes=new Map(),scores={},prefix='shosha-kyokan-v6-';
 for(let n=1;n<=12;n++)$('team').add(new Option(n+'班',n));
 function button(parent,label,fn,cls=''){const b=document.createElement('button');b.textContent=label;b.className=cls;b.onclick=fn;$(parent).append(b);return b}
 function send(c,data){if(c?.open)c.send(data)}
 function tally(){const counts=[0,0,0];for(const i of votes.values())counts[i]++;return counts}
+const features=['線の太さ','字の傾き','画と画のつながり','余白の広さ'];
+const reasons=new Map(),notes=new Map();
+let draftRound=-1;
+function storeNote(id,d){
+ if(phase!=='vote'||idx!==d.idx||!votes.has(id)||typeof d.note!=='string')return;
+ const note=d.note.slice(0,80).trim();
+ if(note)notes.set(id,note);else notes.delete(id);
+ refresh();
+}
+$('saveNote').onclick=()=>{
+ const data={type:'note',idx:snapshot.idx,note:$('note').value.trim()};
+ if(role==='student')send(link,data);else storeNote(me,data);
+};
+function updateNoteForm(s){
+ visible('reasonForm',s.phase==='vote'&&role!=='host'&&s.answer!==undefined);
+ if(draftRound!==s.idx){draftRound=s.idx;$('note').value=''}
+ const draft=$('note').value.trim();
+ $('saveNote').disabled=failed||draft===(s.ownNote||'');
+ $('saveNote').textContent=s.ownNote?(draft?'理由を更新':'理由を取り消す'):'理由を送る';
+ $('noteStatus').textContent=s.ownNote?(draft===s.ownNote?'送信済み':'変更は未送信'):'';
+}
+$('note').oninput=()=>updateNoteForm(snapshot);
+function displayNotes(box,items){
+ for(let i=0;i<3;i++){
+  const group=items.filter(item=>item.choice===i);
+  if(!group.length)continue;
+  const title=document.createElement('h3');
+  title.textContent='作品'+'ＡＢＣ'[i]+'を選んだ理由';box.append(title);
+  for(const item of group){
+   const quote=document.createElement('blockquote');
+   quote.textContent=item.team+'班　'+item.note;box.append(quote);
+  }
+ }
+}
+function observe(id,d){
+ if(phase!=='vote'||idx!==d.idx||!votes.has(id)||!Number.isInteger(d.feature)||d.feature<0||d.feature>=features.length)return;
+ reasons.set(id,d.feature);
+ refresh();
+}
+function showObservation(s,result){
+ const box=$('observation');
+ const show=result||(role!=='host'&&s.answer!==undefined);
+ visible('observation',show);
+ box.replaceChildren();
+ if(!show)return;
+ const label=document.createElement('p');
+ box.append(label);
+ if(result){
+  const counts=s.features||[];
+  label.textContent=counts.some(n=>n>0)?'みんなが着目したところ':'作品を指さして、感じた理由を伝えよう。';
+  if(counts.some(n=>n>0))box.append(features.map((name,i)=>name+' '+counts[i]+'票').join('　／　'));
+  displayNotes(box,s.sharedNotes||[]);
+  return;
+ }
+ label.textContent='どこを見て選んだ？（一つ・任意）';
+ features.forEach((name,i)=>{
+  const b=button('observation',name,()=>{
+   const data={type:'observation',idx:s.idx,feature:i};
+   if(role==='student')send(link,data);else observe(me,data);
+  });
+  b.setAttribute('aria-pressed',String(i===s.feature));
+ });
+}
 let gains={};
-function state(id){const p=players.get(id);return {idx,phase,scores:{...scores},gains,answer:votes.get(id),answered:votes.size,personal:p?.points||0,counts:phase==='result'?tally():[]}}
+function state(id){const p=players.get(id);return {idx,phase,ownNote:notes.get(id)||'',noteCount:notes.size,sharedNotes:phase==='result'?[...notes].map(([player,note])=>({choice:votes.get(player),team:players.get(player).team,note})):[],question:rounds[idx],length:rounds.length,previousCounts,total:players.size,feature:reasons.get(id),features:phase==='result'?features.map((_,i)=>[...reasons.values()].filter(f=>f===i).length):[],scores:{...scores},gains,answer:votes.get(id),answered:votes.size,personal:p?.points||0,counts:phase==='result'?tally():[]}}
 function refresh(){snapshot=state(me);render();for(const [c,id] of approved)send(c,{type:'state',s:state(id)})}
-function advance(){if(phase!=='lobby'&&phase!=='result')return;idx++;phase=idx===Q.length?'end':'vote';votes.clear();gains={};refresh()}
+function advance(){if(phase!=='lobby'&&phase!=='result')return;previousCounts=phase==='result'?tally():[];idx++;phase=idx===rounds.length?'end':'vote';votes.clear();reasons.clear();notes.clear();gains={};refresh()}
 function reveal(){
  if(phase!=='vote'||!votes.size)return;
  const counts=tally(),sum={},size={};
@@ -82,39 +208,44 @@ function bots(){if(role!=='demo'||phase!=='vote')return;for(const id of players.
 function displayBoard(s){visible('board',s.idx>=0);if(s.idx<0)return;let rows=Object.entries(s.scores).sort((a,b)=>b[1]-a[1]||a[0]-b[0]);$('boardtitle').textContent=s.phase==='end'?'最終結果':'班の得点';$('ranking').innerHTML=(s.phase==='end'&&rows.length?'<p class="winner">優勝　'+rows.filter(r=>r[1]===rows[0][1]).map(r=>r[0]+'班').join('・')+'</p>':'')+rows.map(([t,v])=>'<div class="score"><b>'+t+'班</b><div class="track"><i style="width:'+100*v/Math.max(1,rows[0][1])+'%"></i></div><b>'+v+'点 '+(s.phase==='result'?'（+'+s.gains[t]+'）':'')+'</b></div>').join('')}
 function render(){
  const s=snapshot;if(!s)return;
+ updateNoteForm(s);
  const teacher=role!=='student';visible('lobby',s.phase==='lobby'&&role==='host');displayBoard(s);visible('play',s.idx>=0);if(s.idx<0)return;
  for(const id of ['out','actions','art'])$(id).replaceChildren();
  if(s.phase==='end'){
-  $('round').textContent='全10問 終了';$('prompt').textContent='今度は、筆で気持ちを伝えよう。';
+  visible('observation',false);visible('scene',false);
+  $('round').textContent='全'+s.length+'問 終了';$('prompt').textContent='今度は、筆で気持ちを伝えよう。';
   $('hint').textContent='自分の伝えたい気持ちを決めて、「心」を一字書いてみよう。';
   if(role!=='host')$('out').textContent='あなたの合計　'+s.personal+'点';return;
  }
- const q=Q[s.idx],result=s.phase==='result';
- $('round').textContent='第 '+(s.idx+1)+' 問 ／ '+Q.length;
- $('prompt').textContent=q.mood+'を感じる「'+q.glyph+'」はどれ？';
- $('hint').textContent=result?'どの線からそう感じた？　隣の人と見比べよう。':role==='host'?'手元のタブレットで、Ａ・Ｂ・Ｃから一つ選ぼう。':s.answer===undefined?'そう感じた作品を一つタップしよう。':'投票しました。みんなの結果を待とう。';
+ const q=s.question,result=s.phase==='result';
+ $('round').textContent='第 '+(s.idx+1)+' 問 ／ '+s.length+(q.compare?'　同じ３作品でもう一度':'');
+ visible('scene',true);$('scene').textContent=q.scene;
+ $('prompt').textContent='この場面の「'+q.mood+'」に合う「'+q.glyph+'」はどれ？';
+ $('hint').textContent=result?q.discussion:role==='host'?'手元のタブレットで、Ａ・Ｂ・Ｃから一つ選ぼう。':s.answer===undefined?'そう感じた作品を一つタップしよう。':'投票しました。みんなの結果を待とう。';
  q.styles.forEach((style,i)=>{
   const letter='ＡＢＣ'[i],selected=s.answer===i;
   const card=document.createElement(role==='host'?'div':'button');
   card.className='paper work'+(selected?' picked':'');
-  card.innerHTML='<b>作品 '+letter+'</b>'+brush(q.glyph,style,s.idx%3)+(result?'<strong>'+s.counts[i]+'人</strong>':selected?'<strong>✓ 選択済み</strong>':'');
+  card.innerHTML='<b>作品 '+letter+'</b>'+brush(q.glyph,style,q.variant)+(result?'<strong>'+(q.compare?'前 '+s.previousCounts[i]+'票 → 今 ':'')+s.counts[i]+'票</strong><span class="votes" aria-hidden="true"><i style="width:'+100*s.counts[i]/s.answered+'%"></i></span>':selected?'<strong>✓ 選択済み</strong>':'');
   if(role!=='host'){card.setAttribute('aria-label','作品'+letter+'の「'+q.glyph+'」');card.disabled=result||s.answer!==undefined||failed;
    card.onclick=()=>{const d={type:'answer',phase:s.phase,idx:s.idx,i};if(role==='student'){send(link,d);message('送信中…')}else record(me,d)};
   }
   $('art').append(card)
  });
- $('out').textContent=result?(role==='host'?'投票した人　'+s.answered+'人':(s.answer===undefined?'今回は未回答　＋0点':'作品'+'ＡＢＣ'[s.answer]+'を選んだ人は、自分を入れて'+s.counts[s.answer]+'人。あなたは ＋'+s.counts[s.answer]+'点')+'　／　合計 '+s.personal+'点'):'回答済み　'+s.answered+'人';
- if(teacher){if(result)button('actions',s.idx===Q.length-1?'優勝発表':'次の問題へ',()=>{advance();bots()});
+ $('out').textContent=result?(role==='host'?'投票した端末　'+s.answered+'台':(s.answer===undefined?'今回は未回答　＋0点':'作品'+'ＡＢＣ'[s.answer]+'に集まったのは'+s.counts[s.answer]+'票。今回は ＋'+s.counts[s.answer]+'点')+'　／　合計 '+s.personal+'点'):'投票済み　'+s.answered+' ／ '+(s.total??'？')+'台';
+ if(teacher&&!result)$('out').textContent+='　／　理由提出 '+s.noteCount+'件';
+ showObservation(s,result);
+ if(teacher){if(result)button('actions',s.idx===s.length-1?'優勝発表':'次の問題へ',()=>{advance();bots()});
  else button('actions','投票を締め切って得点発表',reveal).disabled=!s.answered}
 }
-function begin(r){role=r;visible('home',false);visible('leave',true);$('badge').textContent=r==='demo'?'模擬戦 ／ あなたは１班':'ROOM '+$('key').value}
+function begin(r){role=r;if(r!=='student')rounds=buildRounds();visible('home',false);visible('leave',true);$('badge').textContent=r==='demo'?'模擬戦 ／ あなたは１班':'ROOM '+$('key').value}
 function lobby(){if(role!=='host')return;$('pending').replaceChildren();for(const c of connections)if(c.request&&!approved.has(c)){button('pending',c.request.team+'班・番号'+c.request.code+' を許可',()=>{const id=++seq;players.set(id,{team:c.request.team,active:true});scores[c.request.team]??=0;approved.set(c,id);send(c,{type:'ok'});lobby();refresh()})}
-$('roster').textContent=Object.keys(scores).map(t=>t+'班 '+[...players.values()].filter(p=>p.active&&p.team==t).length+'人').join('　')||'生徒の参加を待っています。';$('start').disabled=!approved.size}
+$('roster').textContent=Object.keys(scores).map(t=>t+'班 '+[...players.values()].filter(p=>p.active&&p.team==t).length+'台').join('　')||'生徒の参加を待っています。';$('start').disabled=!approved.size}
 function fail(msg){if(failed)return;failed=true;clearTimeout(timer);message(msg+'　タイトルへ戻って入り直してください。');peer?.destroy();visible('leave',true);if(snapshot)render()}
 function connect(r){const k=$('key').value.trim();if(!/^\d{3}$/.test(k)){message('３桁の数字を入力してください。');return}if(!window.Peer){message('通信を読み込めません。模擬戦はこのまま遊べます。');return}team=+$('team').value;begin(r);message('接続中…');timer=setTimeout(()=>fail('接続がタイムアウトしました。'),20000);
 try{peer=r==='host'?new Peer(prefix+k,{secure:true}):new Peer({secure:true});peer.on('error',e=>fail('接続エラー '+e.type));peer.on('open',()=>{if(r==='host'){clearTimeout(timer);message('ルームキーを伝え、各端末の班と番号を確認して参加を許可してください。');lobby();refresh();return}
 link=peer.connect(prefix+k,{reliable:true,serialization:'json'});link.on('open',()=>{clearTimeout(timer);const code=String(Math.floor(1000+Math.random()*9000));send(link,{type:'join',team,code});message(team+'班・確認番号 '+code+'　先生の許可を待っています。')});link.on('data',d=>{if(d?.type==='late'){fail('対戦開始後は入室できません。');return}if(d?.type==='ok')message(team+'班で参加しました。');if(d?.type==='state'){snapshot=d.s;message(team+'班　'+(snapshot.phase==='vote'&&snapshot.answer!==undefined?'回答を受け付けました。':snapshot.phase==='lobby'?'先生の出題を待っています。':''));render()}});link.on('error',()=>fail('通信エラー'));link.on('close',()=>fail('先生との接続が切れました。'))});
-peer.on('connection',c=>{if(r!=='host')return c.close();connections.add(c);c.on('data',d=>{if(d?.type==='join'&&!c.request&&Number.isInteger(d.team)&&d.team>=1&&d.team<=12&&/^\d{4}$/.test(d.code)){if(idx>=0){send(c,{type:'late'});return}c.request={team:d.team,code:d.code};lobby()}if(d?.type==='answer'&&approved.has(c))record(approved.get(c),d)});const drop=()=>{const id=approved.get(c);if(id){players.get(id).active=false;if(idx<0){const t=players.get(id).team;players.delete(id);if(![...players.values()].some(p=>p.team===t))delete scores[t]}}approved.delete(c);connections.delete(c);lobby();refresh()};c.on('close',drop);c.on('error',drop)})}catch{fail('接続できませんでした。')}}
+peer.on('connection',c=>{if(r!=='host')return c.close();connections.add(c);c.on('data',d=>{if(d?.type==='join'&&!c.request&&Number.isInteger(d.team)&&d.team>=1&&d.team<=12&&/^\d{4}$/.test(d.code)){if(idx>=0){send(c,{type:'late'});return}c.request={team:d.team,code:d.code};lobby()}if(d?.type==='note'&&approved.has(c))storeNote(approved.get(c),d);if(d?.type==='observation'&&approved.has(c))observe(approved.get(c),d);if(d?.type==='answer'&&approved.has(c))record(approved.get(c),d)});const drop=()=>{const id=approved.get(c);if(id){players.get(id).active=false;if(idx<0){const t=players.get(id).team;players.delete(id);if(![...players.values()].some(p=>p.team===t))delete scores[t]}}approved.delete(c);connections.delete(c);lobby();refresh()};c.on('close',drop);c.on('error',drop)})}catch{fail('接続できませんでした。')}}
 $('demo').onclick=()=>{begin('demo');me=1;[1,2,2,3,3].forEach((t,i)=>{players.set(i+1,{team:t,active:true});scores[t]=0});message('あなたは１班。他の２班は自動で回答します。先生の進行も試せます。');advance();bots()};
 $('start').onclick=()=>{for(const c of connections)if(!approved.has(c))send(c,{type:'late'});advance()};$('leave').onclick=()=>location.reload();$('host').onclick=()=>connect('host');$('join').onclick=()=>connect('student');window.addEventListener('pagehide',()=>peer?.destroy());
 </script></html>
